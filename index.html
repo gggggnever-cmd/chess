@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" as="image" href="art/pieces.webp">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -79,7 +80,7 @@
 
     <footer class="foot">
       <p><b>Zero Studio</b> · Nothing to pay. Nothing to hide. No ads, no tracking: your game is saved only in this browser.</p>
-      <p>Computer opponent: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>, from the <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> team. Rules: <a href="https://github.com/jhlywa/chess.js">chess.js</a> by Jeff Hlywa. Pieces by <a href="https://en.wikipedia.org/wiki/User:Cburnett">Colin M.L. Burnett</a>. </p>
+      <p>Computer opponent: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>, from the <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> team. Rules: <a href="https://github.com/jhlywa/chess.js">chess.js</a> by Jeff Hlywa. Pieces drawn from the 3D model <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ABeautifulGame">A Beautiful Game</a> by Moeen Sayed and Mujtaba Sayed, © ASWF, glTF version by Ed Mackey (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), reshaped and recoloured. </p>
       <p>© 2026 Zer0 Software Studio Inc. Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a> or later, with no warranty. <a href="https://github.com/gggggnever-cmd/chess">Source code</a> and <a href="https://github.com/gggggnever-cmd/chess/blob/main/vendor/README.md">third-party licences</a>.</p>
     </footer>
   </section>
@@ -87,7 +88,6 @@
 
 <script src="src/exports-shim.js"></script>
 <script src="vendor/chessjs/chess.js"></script>
-<script src="src/pieces.js"></script>
 <script src="src/game.js"></script>
 <script src="src/engine.js"></script>
 <script src="src/app.js"></script>

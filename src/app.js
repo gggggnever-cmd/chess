@@ -180,7 +180,10 @@
 
   // ---- drawing ----
   const pct = (d) => `left:${(d.col + 0.5) * 12.5}%;top:${(d.row + 0.5) * 12.5}%`;
-  const art = (key) => `<svg viewBox="0 0 45 45" aria-hidden="true">${CHESS_PIECES[key]}</svg>`;
+  // One picture holds every piece: a column per kind, a row per colour (see art/README.md).
+  const ROWS = ["w", "b", "wred", "wyellow", "bred", "byellow"];
+  const art = (side, type, threat) =>
+    `<span class="man" style="background-position:${"kqbnrp".indexOf(type) * 20}% ${ROWS.indexOf(side + (threat || "")) * 20}%"></span>`;
 
   function render() {
     const colours = CH.threatMap(ch, state.human);
@@ -190,8 +193,9 @@
     const html = [];
 
     for (let i = 0; i < 8; i++) {
-      html.push(`<i class="file" style="left:${i * 12.5}%" aria-hidden="true">${fromDisplay(i, 7)[0]}</i>`);
-      html.push(`<i class="rank" style="top:${i * 12.5}%" aria-hidden="true">${fromDisplay(0, i)[1]}</i>`);
+      const light = i % 2 === 0; // the corner square top left is light on both sides' view
+      html.push(`<i class="file${light ? "" : " on-light"}" style="left:${i * 12.5}%" aria-hidden="true">${fromDisplay(i, 7)[0]}</i>`);
+      html.push(`<i class="rank${light ? " on-light" : ""}" style="top:${i * 12.5}%" aria-hidden="true">${fromDisplay(0, i)[1]}</i>`);
     }
     if (last) for (const sq of [last.slice(0, 2), last.slice(2, 4)]) html.push(`<div class="mark" style="${pct(toDisplay(sq))}"></div>`);
     if (selected) html.push(`<div class="mark sel" style="${pct(toDisplay(selected))}"></div>`);
@@ -200,7 +204,7 @@
       const colour = colours[p.square];
       const label = (p.color === "w" ? "White " : "Black ") + NAMES[p.type] + " " + p.square +
         (p.type === "k" && colour ? ", in check" : colour === "red" ? ", can be taken" : colour === "yellow" ? ", can be taken but protected" : "");
-      html.push(`<div class="pc ${p.color}${colour ? " threat-" + colour : ""}" data-sq="${p.square}" role="${p.color === state.human ? "button" : "img"}" style="${pct(toDisplay(p.square))}" aria-label="${label}">${art(p.color + p.type)}</div>`);
+      html.push(`<div class="pc ${p.color}${colour ? " threat-" + colour : ""}" data-sq="${p.square}" role="${p.color === state.human ? "button" : "img"}" style="${pct(toDisplay(p.square))}" aria-label="${label}">${art(p.color, p.type, colour)}</div>`);
     }
     for (const sq of hints) {
       const cap = ch.get(sq) || (ch.get(selected).type === "p" && sq[0] !== selected[0]);
@@ -247,7 +251,7 @@
     if (!promoting) $("promoPick").innerHTML = "";
     else if (!$("promoPick").firstChild) {
       $("promoPick").innerHTML = ["q", "r", "b", "n"].map((t) =>
-        `<button data-piece="${t}" class="pc-btn ${state.human}" aria-label="${NAMES[t]}">${art(state.human + t)}</button>`).join("");
+        `<button data-piece="${t}" class="pc-btn ${state.human}" aria-label="${NAMES[t]}">${art(state.human, t)}</button>`).join("");
     }
     const res = $("result");
     res.hidden = !over || resultHidden;

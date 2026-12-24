@@ -4,8 +4,7 @@
   --bg2: #0a2428;
   --ink: #f4f1e4;
   --muted: #b9d0cc;
-  --light: #eef0e8;
-  --dark: #7da09c;
+  --dark: #54847f;
   --card: #f7f5ea;
   --black: #1b1d22;
   --gold: #ffd23a;
@@ -47,7 +46,7 @@ button { font: inherit; }
   position: relative;
   width: min(100% - 12px, max(280px, 100svh - 200px), 640px);
   aspect-ratio: 1;
-  background: conic-gradient(var(--dark) 25%, var(--light) 0 50%, var(--dark) 0 75%, var(--light) 0) 0 0 / 25% 25%;
+  background: var(--dark) url(../art/board.webp) 0 0 / 100% 100%;
   border-radius: 4px;
   box-shadow: 0 0 0 6px #082024, 0 0 0 7px #3b6d70, 0 18px 40px rgba(0,0,0,.45);
   touch-action: manipulation;
@@ -57,24 +56,16 @@ button { font: inherit; }
 }
 .pieces { position: absolute; inset: 0; }
 .pc, .hint, .mark, .cursor { position: absolute; width: 12.5%; aspect-ratio: 1; transform: translate(-50%, -50%); }
-.file, .rank { position: absolute; font: 600 max(9px, 2.3cqw)/1 system-ui, sans-serif; pointer-events: none; }
-.file { bottom: .6cqw; width: 12.5%; text-align: end; padding-inline-end: .7cqw; }
-.rank { padding: .6cqw .7cqw; }
-/* labels sit on light and dark squares in turn */
-.file, .rank { color: #17302d; }
+.file, .rank { position: absolute; font: 600 max(9px, 2.2cqw)/1 system-ui, sans-serif; pointer-events: none; color: #e9e2cb; }
+.file { bottom: .7cqw; width: 12.5%; text-align: end; padding-inline-end: .8cqw; }
+.rank { padding: .7cqw .8cqw; }
+.on-light { color: #2c5a56; }
 
-/* Pieces: --pf body, --ps outline, --pd inner lines, --sw outline width (see src/pieces.js) */
-.w { --pf: #fff; --ps: #14161a; --pd: #14161a; --sw: 1.5; }
-.b { --pf: #1b1d22; --ps: #14161a; --pd: #fff; --sw: 1.5; }
+/* Pieces: one picture with every piece in every colour, 6 x 6 (art/pieces.webp).
+   A threatened piece is lacquered red or yellow, with a foot in its own side's colour. */
 .pc { cursor: pointer; transition: transform .22s ease; }
-.pc svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 .3cqw .25cqw rgba(0,0,0,.35)); }
 .pc.moving { transition: none; }
-.w.threat-red { --pf: var(--hot); --ps: #6d0905; }
-.w.threat-yellow { --pf: var(--gold); --ps: #6b4700; }
-/* Black pieces keep a heavy black outline so the two sides never look alike. */
-.b.threat-red { --pf: #dc2418; --ps: #000; --sw: 2.4; }
-.b.threat-yellow { --pf: #f2b100; --ps: #000; --sw: 2.4; }
-
+.man { position: relative; display: block; width: 100%; height: 100%; background: url(../art/pieces.webp) 0 0 / 600% 600% no-repeat; }
 .mark { background: rgba(var(--blue), .3); }
 .mark.sel { background: rgba(var(--blue), .55); }
 .cursor { box-shadow: inset 0 0 0 max(3px, .8cqw) rgb(var(--blue)); }
@@ -97,7 +88,6 @@ button { font: inherit; }
 .card .small { font-size: 13px; color: #4c5a58; margin: 10px 0 0; }
 .promo { display: flex; gap: 8px; justify-content: center; }
 .promo button { width: 56px; height: 56px; padding: 4px; background: var(--dark); border-color: #4d7571; }
-.promo svg { display: block; width: 100%; height: 100%; }
 
 .panel { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
 .row { display: flex; gap: 10px; }

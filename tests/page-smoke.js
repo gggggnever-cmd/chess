@@ -53,7 +53,7 @@ function open({ saved, broken = [] } = {}) {
   let p = open();
   await sleep(100);
   ok("no script errors on load", !p.errors.length, p.errors);
-  ok("32 pieces drawn, all with art", p.count(".pc") === 32 && p.count(".pc svg path") >= 32);
+  ok("32 pieces drawn, all with art", p.count(".pc") === 32 && p.count(".pc .man") === 32);
   ok("status says your move", p.status() === "Your move", p.status());
   ok("5 strength buttons, Normal picked", p.count("#levels button") === 5 && p.d.querySelector('#levels [aria-pressed="true"]').textContent === "Normal");
   ok("undo is off before the first move", p.$("undo").disabled);
@@ -161,7 +161,7 @@ function open({ saved, broken = [] } = {}) {
 
   const files = [...fs.readFileSync(path.join(root, "sw.js"), "utf8").match(/const FILES = \[([^\]]+)\]/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
   ok("every offline file exists", files.every((f) => fs.existsSync(path.join(root, f))), files);
-  const used = [...fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/(?:src|href)="((?:src|vendor|icons)\/[^"]+)"/g)].map((m) => m[1]);
+  const used = [...fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/(?:src|href)="((?:src|vendor|icons|art)\/[^"]+)"/g)].map((m) => m[1]);
   ok("every page file is kept for offline play", used.every((f) => files.includes(f)), used.filter((f) => !files.includes(f)));
   process.exit(process.exitCode || 0);
 })();

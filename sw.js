@@ -1,7 +1,7 @@
 /* sw.js - offline play once loaded. GPL-3.0-or-later. Bump VERSION on every release. */
-const VERSION = "chess-0.1.1";
+const VERSION = "chess-0.2.0";
 const FILES = [
-  "./", "index.html", "manifest.webmanifest", "src/style.css", "src/exports-shim.js", "src/pieces.js",
+  "./", "index.html", "manifest.webmanifest", "src/style.css", "src/exports-shim.js", "art/pieces.webp", "art/board.webp",
   "src/game.js", "src/engine.js", "src/engine-worker.js", "src/app.js", "vendor/chessjs/chess.js",
   "vendor/stockfish/stockfish-19-lite-single.js", "vendor/stockfish/stockfish-19-lite-single.wasm",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"
